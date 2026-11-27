@@ -153,9 +153,39 @@ document.querySelectorAll('.cmp').forEach(cmp => {
   // Start the handle a little in from the edge so it reads as draggable.
   const startAt = 6; set(startAt);
   const fromEvent = e => { const r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+
+  // Hint: the first time a slider comes into view, sweep it part-way across and back.
+  let hintRaf = 0, touched = false;
+  const stopHint = () => { touched = true; cancelAnimationFrame(hintRaf); };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const KEYS = [[0, startAt], [900, 55], [1250, 55], [2150, startAt]];   // [ms, position %]
+  const playHint = () => {
+    const t0 = performance.now();
+    const step = now => {
+      if (touched) return;
+      const t = now - t0;
+      let k = 1; while (k < KEYS.length - 1 && t > KEYS[k][0]) k++;
+      const [ta, xa] = KEYS[k - 1], [tb, xb] = KEYS[k];
+      set(xa + (xb - xa) * ease(Math.min(1, Math.max(0, (t - ta) / (tb - ta)))));
+      if (t < KEYS[KEYS.length - 1][0]) hintRaf = requestAnimationFrame(step);
+    };
+    hintRaf = requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      const img = cmp.querySelector('.after');
+      const go = () => setTimeout(() => { if (!touched) playHint(); }, 350);
+      img.complete ? go() : img.addEventListener('load', go, { once: true });
+    }, { threshold: 0.6 });
+    io.observe(cmp);
+  }
+
   cmp.addEventListener('pointerdown', e => {
-    dragging = true; cmp.setPointerCapture(e.pointerId); set(fromEvent(e)); e.preventDefault();
+    stopHint(); dragging = true; cmp.setPointerCapture(e.pointerId); set(fromEvent(e)); e.preventDefault();
   });
+  handle.addEventListener('focus', stopHint);
   cmp.addEventListener('pointermove', e => { if (dragging) set(fromEvent(e)); });
   const end = () => { dragging = false; };
   cmp.addEventListener('pointerup', end);
