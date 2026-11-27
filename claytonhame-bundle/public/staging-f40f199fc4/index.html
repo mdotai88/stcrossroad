@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Staged photography · Claytonhame, 76 St Cross Road</title>
+<link rel="icon" type="image/png" href="/wp-content/uploads/2023/11/FFOUR-Estates-Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE6; --paper: #FBF8F3; --ink: #1F1F1F; --muted: #6B655C;
+    --line: #E3D9C8; --gold: #B5A87C; --gold-deep: #8C7F55;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.55 Manrope, system-ui, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin: 0 0 12px; }
+  h1 { font: 400 clamp(32px, 5vw, 48px)/1.1 Fraunces, Georgia, serif; margin: 0 0 16px; letter-spacing: -.01em; }
+  .lede { max-width: 680px; color: var(--muted); margin: 0 0 28px; font-size: 17px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+  .stats { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .stats b { display: block; font: 500 26px/1 Fraunces, Georgia, serif; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: 13px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; transition: background .15s, color .15s, border-color .15s; }
+  .btn-primary { background: var(--ink); color: var(--cream); margin-left: auto; }
+  .btn-primary:hover { background: #3a3733; }
+  .btn small { font-weight: 400; opacity: .75; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  main { padding: 40px 0 80px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0 0 40px; }
+  .card-head { display: flex; align-items: baseline; gap: 14px; padding: 18px 22px; flex-wrap: wrap; }
+  .num { font: 500 14px Manrope, sans-serif; color: var(--gold-deep); font-variant-numeric: tabular-nums; }
+  .card h2 { font: 400 22px/1.2 Fraunces, Georgia, serif; margin: 0; }
+  .tag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--cream); color: var(--muted); border: 1px solid var(--line); }
+  .tag.staged { background: #EFE8D6; color: var(--gold-deep); border-color: #DDD0AE; }
+  .dl { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .dl:hover { border-color: var(--gold); }
+  .dl svg { width: 16px; height: 16px; }
+  .dl small { font-weight: 400; color: var(--muted); }
+
+  .cmp { position: relative; aspect-ratio: 3 / 2; background: #ddd; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize; overflow: hidden; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
+  .cmp .after { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .cmp .divider { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.12); pointer-events: none; }
+  .cmp .handle { position: absolute; top: 50%; left: var(--x); width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.28); display: grid; place-items: center; outline: none; cursor: ew-resize; }
+  .cmp .handle:focus-visible { box-shadow: 0 0 0 3px var(--gold), 0 2px 12px rgba(0,0,0,.28); }
+  .cmp .handle svg { width: 26px; height: 26px; color: var(--ink); }
+  .lbl { position: absolute; top: 14px; padding: 5px 11px; border-radius: 999px; background: rgba(31,31,31,.72); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .04em; pointer-events: none; transition: opacity .2s; }
+  .lbl.l { left: 14px; } .lbl.r { right: 14px; }
+  .single { position: relative; aspect-ratio: 3 / 2; }
+  .single img { width: 100%; height: 100%; display: block; }
+  .note { padding: 12px 22px 16px; margin: 0; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) {
+    header { padding-top: 36px; }
+    .btn-primary { margin-left: 0; width: 100%; justify-content: center; }
+    .stats { gap: 20px; }
+    .card-head { padding: 14px 16px; }
+    .dl { margin-left: 0; }
+    .cmp .handle { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+    .note { padding: 10px 16px 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Claytonhame · 76 St Cross Road, Winchester</p>
+    <h1>Staged photography, side by side</h1>
+    <p class="lede">Each staged image is laid exactly over the original photograph of the same view, so the two can be compared directly. Drag the handle to the right to reveal the staging.</p>
+    <div class="bar">
+      <ul class="stats" id="stats"></ul>
+      <a class="btn btn-primary" id="zip" href="76-St-Cross-Road-Staged-Photos.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Download all staged photos <small id="zipsize"></small>
+      </a>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="list"></main>
+<footer>
+  <div class="wrap">
+    Original photographs are shown at their published size; each staged image has been scaled to sit over its original pixel for pixel. Downloads are the staged files at full resolution, exactly as supplied. Prepared by ffour Estates. Not for public distribution.
+  </div>
+</footer>
+<script>
+const ITEMS = [{"n":1,"label":"Front elevation","status":"same","file":"76-St-Cross-Road-Staged-01-Front-elevation.jpg","size":398546},{"n":2,"label":"Front elevation","status":"same","file":"76-St-Cross-Road-Staged-02-Front-elevation.jpg","size":356782},{"n":3,"label":"Balcony view","status":"same","file":"76-St-Cross-Road-Staged-03-Balcony-view.jpg","size":448953},{"n":4,"label":"Living room","status":"staged","file":"76-St-Cross-Road-Staged-04-Living-room.jpg","size":353977,"cropped":false},{"n":5,"label":"Living room","status":"staged","file":"76-St-Cross-Road-Staged-05-Living-room.jpg","size":846087,"cropped":false},{"n":6,"label":"Reception room","status":"none"},{"n":7,"label":"Principal bedroom","status":"staged","file":"76-St-Cross-Road-Staged-07-Principal-bedroom.jpg","size":2455131,"cropped":false},{"n":8,"label":"Dining area","status":"staged","file":"76-St-Cross-Road-Staged-08-Dining-area.jpg","size":751812,"cropped":false},{"n":9,"label":"Kitchen","status":"staged","file":"76-St-Cross-Road-Staged-09-Kitchen.jpg","size":537434,"cropped":true},{"n":10,"label":"Kitchen and dining","status":"staged","file":"76-St-Cross-Road-Staged-10-Kitchen-and-dining.jpg","size":7214450,"cropped":false},{"n":11,"label":"Kitchen and dining","status":"staged","file":"76-St-Cross-Road-Staged-11-Kitchen-and-dining.jpg","size":2463970,"cropped":false},{"n":12,"label":"Kitchen","status":"staged","file":"76-St-Cross-Road-Staged-12-Kitchen.jpg","size":577460,"cropped":false},{"n":13,"label":"Utility room","status":"staged","file":"76-St-Cross-Road-Staged-13-Utility-room.jpg","size":2525719,"cropped":false},{"n":14,"label":"Hallway","status":"same","file":"76-St-Cross-Road-Staged-14-Hallway.jpg","size":160706},{"n":15,"label":"Staircase","status":"same","file":"76-St-Cross-Road-Staged-15-Staircase.jpg","size":172486},{"n":16,"label":"Bedroom","status":"staged","file":"76-St-Cross-Road-Staged-16-Bedroom.jpg","size":2928240,"cropped":false},{"n":17,"label":"Bedroom","status":"staged","file":"76-St-Cross-Road-Staged-17-Bedroom.jpg","size":2842969,"cropped":false},{"n":18,"label":"Bedroom","status":"staged","file":"76-St-Cross-Road-Staged-18-Bedroom.jpg","size":2734530,"cropped":false},{"n":19,"label":"Cloakroom WC","status":"staged","file":"76-St-Cross-Road-Staged-19-Cloakroom-WC.jpg","size":612083,"cropped":false},{"n":20,"label":"Dressing area","status":"staged","file":"76-St-Cross-Road-Staged-20-Dressing-area.jpg","size":2871783,"cropped":false},{"n":21,"label":"Bathroom","status":"staged","file":"76-St-Cross-Road-Staged-21-Bathroom.jpg","size":2820244,"cropped":false},{"n":22,"label":"Shower room","status":"staged","file":"76-St-Cross-Road-Staged-22-Shower-room.jpg","size":2756795,"cropped":false},{"n":23,"label":"Shower room","status":"staged","file":"76-St-Cross-Road-Staged-23-Shower-room.jpg","size":2692619,"cropped":false},{"n":24,"label":"Shower room","status":"staged","file":"76-St-Cross-Road-Staged-24-Shower-room.jpg","size":2337766,"cropped":false},{"n":25,"label":"Rear elevation","status":"same","file":"76-St-Cross-Road-Staged-25-Rear-elevation.jpg","size":242408},{"n":26,"label":"Rear elevation","status":"same","file":"76-St-Cross-Road-Staged-26-Rear-elevation.jpg","size":298486},{"n":27,"label":"Garden","status":"staged","file":"76-St-Cross-Road-Staged-27-Garden.jpg","size":3439962,"cropped":false}];
+const ZIP_BYTES = 45845590;
+const mb = b => (b / 1048576).toFixed(b < 1048576 * 10 ? 1 : 0) + ' MB';
+const pad = n => String(n).padStart(2, '0');
+const DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+const GRIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>';
+
+const counts = { staged: 0, same: 0, none: 0 };
+ITEMS.forEach(i => counts[i.status]++);
+document.getElementById('stats').innerHTML =
+  `<li><b>${ITEMS.length}</b><span>photographs</span></li>` +
+  `<li><b>${counts.staged}</b><span>staged</span></li>` +
+  `<li><b>${counts.same}</b><span>unchanged</span></li>`;
+document.getElementById('zipsize').textContent = `(${ITEMS.filter(i => i.file).length} photos, ZIP, ${mb(ZIP_BYTES)})`;
+
+const list = document.getElementById('list');
+ITEMS.forEach(it => {
+  const n = pad(it.n);
+  const before = `view/${n}-before.jpg`;
+  const after = it.status === 'staged' ? `view/${n}-after.jpg` : before;
+  const tag = it.status === 'staged' ? '<span class="tag staged">Staged</span>'
+            : it.status === 'same' ? '<span class="tag">No change</span>'
+            : '<span class="tag">Not staged</span>';
+  const dl = it.file ? `<a class="dl" href="full/${it.file}" download="${it.file}">${DL}Download <small>${mb(it.size)}</small></a>` : '';
+  let body, note = '';
+  if (it.status === 'none') {
+    body = `<div class="single"><img src="${before}" alt="Photo ${it.n}, ${it.label}, original" loading="lazy" decoding="async" width="1200" height="800"></div>`;
+    note = 'Original only. This view was not included in the staged set.';
+  } else {
+    body = `<div class="cmp" style="--x:0%">
+      <img class="before" src="${before}" alt="Photo ${it.n}, ${it.label}, original" loading="lazy" decoding="async" width="1200" height="800">
+      <img class="after" src="${after}" alt="Photo ${it.n}, ${it.label}, staged" loading="lazy" decoding="async" width="1200" height="800">
+      <span class="lbl l">Staged</span><span class="lbl r">Original</span>
+      <div class="divider"></div>
+      <div class="handle" role="slider" tabindex="0" aria-label="Reveal staged photo ${it.n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${GRIP}</div>
+    </div>`;
+    if (it.status === 'same') note = 'The staged file is byte-for-byte identical to the original: this photograph was not altered.';
+    if (it.cropped) note = 'The staged image is framed slightly tighter than the original. The darkened bands show the part of the original outside its frame.';
+  }
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.id = `photo-${it.n}`;
+  card.innerHTML = `<div class="card-head"><span class="num">${n}</span><h2>${it.label}</h2>${tag}${dl}</div>${body}${note ? `<p class="note">${note}</p>` : ''}`;
+  list.appendChild(card);
+});
+
+document.querySelectorAll('.cmp').forEach(cmp => {
+  const handle = cmp.querySelector('.handle');
+  const [lblL, lblR] = cmp.querySelectorAll('.lbl');
+  let x = 0, dragging = false;
+  const set = v => {
+    x = Math.max(0, Math.min(100, v));
+    cmp.style.setProperty('--x', x + '%');
+    handle.setAttribute('aria-valuenow', Math.round(x));
+    lblL.style.opacity = x > 14 ? 1 : 0;
+    lblR.style.opacity = x < 86 ? 1 : 0;
+  };
+  set(0);
+  // Start the handle a little in from the edge so it reads as draggable.
+  const startAt = 6; set(startAt);
+  const fromEvent = e => { const r = cmp.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  cmp.addEventListener('pointerdown', e => {
+    dragging = true; cmp.setPointerCapture(e.pointerId); set(fromEvent(e)); e.preventDefault();
+  });
+  cmp.addEventListener('pointermove', e => { if (dragging) set(fromEvent(e)); });
+  const end = () => { dragging = false; };
+  cmp.addEventListener('pointerup', end);
+  cmp.addEventListener('pointercancel', end);
+  handle.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 10 : 2;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') set(x + step);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') set(x - step);
+    else if (e.key === 'Home') set(0);
+    else if (e.key === 'End') set(100);
+    else return;
+    e.preventDefault();
+  });
+});
+</script>
+</body>
+</html>
