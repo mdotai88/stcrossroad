@@ -80,9 +80,13 @@ claytonhame-bundle/
 │   └── index.css        ← Base styles (don't touch)
 ├── public/
 │   ├── complaints-procedure.html   ← Complaints procedure page (Consumer Code §5.2)
+│   ├── staging/                    ← Unlisted staged-photo comparison page for the agent
+│   │                                  (generated — see "Staged photography page" below)
 │   └── wp-content/uploads/         ← Self-hosted images, logos, floorplans,
 │                                      CCNH Code Member logo + Code v5 PDF (2026/10/),
 │                                      film poster (2026/11/film-poster.jpg)
+├── staging-tools/       ← build.py + template.html that generate public/staging/
+│                           (not deployed)
 ├── index.html           ← HTML shell + meta tags / SEO
 ├── package.json         ← Project dependencies
 ├── vite.config.js       ← Build config
@@ -132,6 +136,58 @@ The three things that define it live at the top of `src/App.jsx`:
 Keep the film consistent with the property as sold: if a room is changed after
 filming, either re-shoot or stop showing it, since the film is a sales claim like any
 other (Code §3.2.1).
+
+---
+
+## Staged photography page
+
+**<https://stcross.ffour.co.uk/staging/>** — a standalone page for Knight Frank that
+shows each staged photo laid exactly over the original photograph, with a drag handle
+to reveal the staging. Its purpose is to show the staged images are the same views of
+the same rooms. It is not part of the React app.
+
+- **Unlisted, not secret.** Nothing on the site links to it and it is `noindex`, but
+  anyone with the link can open it, and `/staging/` is guessable. Don't put anything
+  on it that must not be seen.
+- **What's on it.** 26 photos in walk-through order (front, ground floor, stairs,
+  master suite, bedrooms 2–4, family bathroom, rear, garden). Photos whose staged file
+  is byte-for-byte identical to the original show as a single image marked "No
+  change"; the rest have the slider, which sweeps part-way across and back once as a
+  hint when it first scrolls into view.
+- **Downloads.** One button per photo and a "Download all" zip, both giving the
+  full-resolution staged files exactly as supplied (24 and 25 are PNGs, the rest
+  JPEGs), renamed `76-St-Cross-Road-Staged-NN-Room-Name.ext`.
+- **Alignment.** The staged files came back at assorted sizes and aspect ratios, so
+  the slider uses copies that have been feature-matched and scaled/shifted onto each
+  original (`view/NN-after.jpg`, typically within a pixel). The downloads are never
+  altered. Any area a staged image doesn't cover shows the original, darkened.
+
+### Updating it
+
+The page is generated — don't hand-edit anything in `public/staging/`. Edit
+`staging-tools/build.py` (the `ORDER` list sets order, room names and any staged file
+not called `N.jpg`) or `staging-tools/template.html` (layout and wording), then:
+
+```bash
+pip install opencv-python-headless numpy      # once
+cd staging-tools
+python build.py                               # or: python build.py "<photos folder>"
+```
+
+It reads the originals and the `Staged` subfolder from the shared Google Drive
+`Transfer Folder [SHARED]/Photos` by default, rewrites `public/staging/` from scratch
+(images, zip and `index.html`), and prints the list. Then commit and push as usual.
+
+Check before pushing:
+
+- **Look at any new or replaced photo on the slider.** Matching can fail on very
+  different lighting (it did on the day-vs-dusk rear shot); the image then lands in
+  the wrong place. Adding `'dusk'` to that photo's `ORDER` entry switches on the
+  contrast-normalised matching that fixed it.
+- **Renaming a room only changes capitals?** Windows ignores case, so git keeps the
+  old name and the live site (case-sensitive) returns 404 for that download. After a
+  rebuild, `git ls-files public/staging` must match the files on disk exactly; fix any
+  mismatch with `git mv -f old-name new-name`.
 
 ---
 
